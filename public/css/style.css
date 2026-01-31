@@ -1,0 +1,246 @@
+/* =======================
+   GLOBAL LAYOUT
+======================= */
+
+/* Body */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Boilerplate container */
+.container {
+  flex: 1;
+}
+
+/* =======================
+   NAVBAR
+======================= */
+.navbar {
+  height: 5rem;
+  background-color: white;
+}
+
+.fa-compass {
+  color: #fe424d;
+  font-size: 2rem;
+}
+
+.nav-link {
+  color: #222222 !important;
+}
+
+/* =======================
+   FOOTER
+======================= */
+.f-info {
+  text-align: center;
+  height: 8rem;
+  background-color: #ebebeb;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.f-info-links a {
+  text-decoration: none;
+  color: #222222;
+}
+
+.f-info-links a:hover {
+  text-decoration: underline;
+}
+
+.f-info-socials i {
+  font-size: 1.2rem;
+  margin-right: 1rem;
+}
+
+/* =======================
+   GENERAL CARDS
+======================= */
+.card {
+  overflow: hidden; /* prevent child overflow safely */
+}
+
+/* =======================
+   LISTING CARDS (INDEX)
+======================= */
+.listing-card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+/* Remove padding ONLY for listing cards */
+.listing-card .card-body {
+  padding: 0;
+}
+
+.listing-link {
+  text-decoration: none;
+}
+
+/* Card hover overlay */
+.card-img-overlay {
+  opacity: 0;
+}
+
+.card-img-overlay:hover {
+  opacity: 0.2;
+  background-color: white;
+}
+
+/* =======================
+   NEW / EDIT PAGE
+======================= */
+.add-btn,
+.edit-btn {
+  background-color: #fe424d !important;
+  border: none !important;
+}
+
+/* =======================
+   SHOW PAGE – HERO CARD
+======================= */
+.listing-hero {
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+}
+
+.listing-hero-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+
+  /* premium fade */
+  mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+}
+
+/* Hero card body keeps padding */
+.listing-hero .card-body {
+  padding: 1.25rem 1.5rem;
+}
+
+/* =======================
+   REVIEW SECTION
+======================= */
+
+/* Review card body padding (FIXES YOUR ISSUE) */
+.review-card-body {
+  padding: 1.25rem 1.5rem;
+}
+
+/* Review comment text */
+.review-comment {
+  color: #6c757d;
+  font-size: 0.95rem;
+  line-height: 1.4;
+
+  /* clamp to 3 lines */
+  max-height: calc(1.4em * 3);
+  overflow: hidden;
+
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* =======================
+   LISTING CARD HOVER FIX
+   (SAFE – no class changes)
+======================= */
+
+.listing-link {
+  display: block;
+}
+
+.listing-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.listing-link:hover .listing-card {
+  transform: scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* user navbar */
+.profile-btn {
+  border: 1px solid #ddd;
+  border-radius: 50px;
+  padding: 6px 12px;
+  background: white;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.profile-btn:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.dropdown-toggle::after {
+  display: none;
+}
+
+.airbnb-menu {
+  width: 180px;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+  border: none;
+}
+
+.airbnb-menu .dropdown-item {
+  padding: 10px 16px;
+}
+
+.airbnb-menu .dropdown-item:hover {
+  background-color: #f7f7f7;
+}
+
+/* navarbar link hover effect */
+.nav-hover {
+  position: relative;
+  color: #555 !important;              /* lighter text */
+  font-weight: 500;
+}
+
+.nav-hover::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 0;
+  height: 1.5px;            /* thinner underline */
+  background-color: #999;  /* lighter underline */
+  transition: width 0.25s ease;
+  transform: translateX(-50%);
+}
+
+.nav-hover:hover::after {
+  width: 50%;
+}
+
+.nav-hover:hover {
+  color: #333;              /* slight dark on hover, not strong */
+}
+
+
+

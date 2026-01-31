@@ -1,0 +1,72 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
+
+    <button class="navbar-toggler" 
+       type="button" 
+       data-bs-toggle="collapse"
+       data-bs-target="#navbarNavAltMarkup"
+       <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+      <div class="navbar-nav">
+        <a class="nav-link nav-hover"  href="/">Home</a>
+        <a class="nav-link nav-hover" href="/listings">All Listing</a>
+        <a class="nav-link nav-hover" href="/listings/new">Add new Listing</a>
+      </div>
+
+    
+        <!-- //we cannot directly access req.user on ejs template 
+        // so we will use res.locals and we will store the req.user in res.locals.currUser -->
+
+          <!-- res.locals.currUser=req.user   as we cannot use req.user on ejs template -->
+
+          <div class="navbar-nav ms-auto">
+  <div class="dropdown">
+
+    <button
+      class="btn profile-btn dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+    >
+      <i class="fa-solid fa-bars"></i>
+      <i class="fa-regular fa-user"></i>
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end airbnb-menu">
+
+      <% if (!currUser) { %>
+        <li>
+          <a class="dropdown-item fw-semibold" href="/login">
+            Log in
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item" href="/signup">
+            Sign up
+          </a>
+        </li>
+      <% } %>
+
+      <% if (currUser) { %>
+        <li>
+          <a class="dropdown-item fw-semibold text-danger" href="/logout">
+            Logout
+          </a>
+        </li>
+      <% } %>
+
+     </ul>
+
+    </div>
+    </div>
+
+
+      
+
+
+    </div>
+  </div>
+</nav>

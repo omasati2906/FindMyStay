@@ -1,0 +1,174 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4">
+
+  <!-- ===== TITLE ===== -->
+  <div class="row mb-3">
+    <div class="col-md-8 offset-md-2">
+      <h2 class="fw-bold"><%= listing.title %></h2>
+    </div>
+  </div>
+
+  <!-- ===== HERO LISTING CARD ===== -->
+  <div class="row mb-4">
+    <div class="col-md-8 offset-md-2">
+
+      <div class="card listing-hero shadow-lg overflow-hidden">
+
+        <img 
+          src="<%= listing.image %>" 
+          alt="Listing image"
+          class="listing-hero-img">
+
+        <div class="card-body bg-white">
+
+          <p class="mb-2">Owned by :- <i><%= listing.owner.username %></i></p>
+          <br>
+          
+          <p class="text-muted mb-1">
+            <%= listing.location %>, <%= listing.country %>
+          </p>
+
+          <p class="mb-2">
+            <%= listing.description %>
+          </p>
+
+          <h5 class="fw-semibold">
+            &#8377 <%= listing.price.toLocaleString("en-IN") %>
+            <span class="text-muted fs-6">/ night</span>
+          </h5>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== ACTION BUTTONS ===== -->
+   
+  <!-- when currUser  exists and currUserid is same as owner id then only display edit and delete buttons -->
+  <% if(currUser && currUser._id.equals(listing.owner._id)) { %>
+  <div class="row mb-5">
+    <div class="col-md-8 offset-md-2 d-flex gap-3">
+
+      <a href="/listings/<%= listing._id %>/edit" class="btn btn-outline-dark px-4">
+        Edit
+      </a>
+
+      <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+        <button class="btn btn-danger px-4">Delete</button>
+      </form>
+
+    </div>
+  </div>
+
+  <% } %>
+
+  <!-- ===== REVIEW SECTION ===== -->
+  
+  <!-- if user if logged in then only he/she can add a review -->
+  
+
+  <div class="row mb-5">
+    <div class="col-md-8 offset-md-2">
+
+      <div class="card shadow-sm rounded-4 p-4">
+
+        <% if(currUser) { %>
+        <!-- Review Form -->
+        <h4 class="fw-bold mb-3">Leave a Review</h4>
+
+        <form 
+          action="/listings/<%= listing._id %>/reviews" 
+          method="post" 
+          class="needs-validation mb-4" 
+          novalidate>
+
+          <!-- Rating -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Rating</label>
+            <input 
+              type="range" 
+              min="1" 
+              max="5" 
+              name="rating" 
+              class="form-range w-75" 
+              required>
+            <div class="invalid-feedback">
+              Please select a rating.
+            </div>
+          </div>
+
+          <!-- Comment -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Comments</label>
+            <textarea 
+              name="comment" 
+              rows="4" 
+              class="form-control rounded-3" 
+              placeholder="Share your experience..."
+              required 
+              maxlength="300"
+              minlength="5"></textarea>
+            <div class="invalid-feedback">
+              Please add some comments.
+            </div>
+          </div>
+
+          <button class="btn btn-dark px-5">Submit</button>
+        </form>
+
+        <% } %>
+
+
+        <!-- Reviews -->
+        <h5 class="fw-bold mb-3">All Reviews</h5>
+
+        <div class="row g-3">
+          <% if (listing.reviews.length === 0) { %>
+            <p class="text-muted">Be the first to review this place.</p>
+          <% } %>
+
+          <% for (let review of listing.reviews) { %>
+            <div class="col-md-6">
+              <div class="card h-100 shadow-sm rounded-4">
+                <div class="card-body">
+
+                  <h6 class="fw-semibold mb-1">@<%= review.author.username %></h6>
+
+                  <p class="text-warning mb-1">
+                    <%= "⭐".repeat(review.rating) %>
+                  </p>
+
+                  <p class="review-comment mb-0">
+                    <%= review.comment %>
+                  </p>
+
+                  <br>
+     
+               <% if (currUser && review.author && review.author._id.equals(currUser._id)) { %>
+          <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST">
+          <button class="btn btn-sm btn-danger">Delete</button>
+         </form>
+        <% } else { %>
+          <button class="btn btn-sm btn-secondary" disabled>
+         Delete
+         </button>
+       <% } %>
+
+
+
+                </div>
+
+               
+              </div>
+            </div>
+          <% } %>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>

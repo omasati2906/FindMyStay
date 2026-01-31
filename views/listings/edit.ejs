@@ -1,0 +1,95 @@
+<!-- <% layout("/layouts/boilerplate") %>
+
+
+    <h3>Edit Your Listing</h3>
+
+    <form  method="post"  action="/listings/<%=listing._id %>?_method=PUT">
+        <input name="title" value="<%=listing.title%>" type="text" required>
+        <br><br>
+
+        <textarea name="description"><%=listing.description%></textarea>
+        <br><br>
+
+        <input name="image" value="<%=listing.image%>" type="text">
+        <br><br>
+
+        <input name="price" value="<%=listing.price%>" type="number" step="0.01">
+        <br><br>
+
+        <input name="location" value="<%=listing.location%>" type="text">
+        <br><br>
+
+        <input name="country" value="<%=listing.country%>" type="text">
+        <br><br>
+
+        <button type="submit">Edit</button>
+    </form> -->
+
+
+    <% layout("/layouts/boilerplate") %>
+   
+<div class="row mt-3">
+
+    <div class="col-8 offset-2">
+       
+    <h3>Edit Your Listing</h3>
+
+    <form method="post"  action="/listings/<%=listing._id %>?_method=PUT" class="needs-validation" novalidate>
+
+        <div class="mb-3">
+          <label for="title" class="form-label" >Title</label>
+          <input name="title" type="text" required  class="form-control" value="<%=listing.title%>">
+
+          <div class="valid-feedback">Title looks good!</div>
+        </div>
+
+
+         <div class="mb-3">
+           <label for="description" class="form-label" >Description</label>
+           <textarea name="description"  class="form-control" required ><%=listing.description%></textarea>
+
+           <div class="invalid-feedback">Please enter a short desecription</div>
+         </div>
+    
+
+        <div class="mb-3">
+          <label for="image" class="form-label"  >Image</label>
+          <input name="image"  required  type="text" class="form-control" value="<%=listing.image%>">
+        </div>
+        
+   
+        <div class="row">
+        
+         <div class="mb-3 col-4"> 
+            <label for="price" class="form-label"  >Price</label> 
+            <input name="price"  required type="number" step="1" class="form-control" value="<%=listing.price%>">
+
+             <div class="invalid-feedback">Price should be valid</div>
+         </div>
+
+        <div class="mb-3 col-md-8">
+            <label for="country" class="form-label" >Country</label> 
+            <input name="country" required  type="text" class="form-control" value="<%=listing.country%>" >
+
+             <div class="invalid-feedback">Country name should be valid</div>
+        </div>
+
+        </div>
+         
+        <div class="mb-3">
+           <label for="location" class="form-label"  >Location</label> 
+           <input name="location" required type="text" class="form-control" value="<%=listing.location%>">
+
+           <div class="invalid-feedback">Location should be valid</div>
+        </div>
+
+    
+        <button type="submit" class="btn btn-primary add-btn mt-3">Edit</button>
+        <br> <br>
+    </form>
+    </div>
+</div>
+
+
+
+
