@@ -26,7 +26,7 @@ module.exports.signup=async(req,res)=>{
         }
        //when user is not login then req.user is undefined
        //when login is complete user is assigned to req.user
-       req.flash("success","Welcome to AirBnb");
+       req.flash("success","Welcome to FindMyStay");
        res.redirect("/listings");
        });
     }
