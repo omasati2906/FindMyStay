@@ -4,6 +4,12 @@ const Review=require("../models/review.js")
 module.exports.createReview=async (req, res) => {
     const { id } = req.params;
 
+       
+  if (!req.body.rating || req.body.rating < 1) {
+    req.flash("error", "Please select at least 1 star.");
+    return res.redirect(`/listings/${id}`);
+  }
+
     let listing = await Listing.findById(id);
     if (!listing) {
         throw new ExpressError(404, "Listing not found");

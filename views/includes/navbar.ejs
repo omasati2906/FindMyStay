@@ -1,6 +1,14 @@
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+
+
+
   <div class="container-fluid">
-    <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
+    
+    <a class="navbar-brand d-flex align-items-center" href="/listings">
+    <i class="fa-solid fa-location-dot"></i>
+    <span class="brand-name">FindMyStay</span>
+</a>
+
 
     <button class="navbar-toggler" 
        type="button" 
@@ -12,10 +20,19 @@
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
 
       <div class="navbar-nav">
-        <a class="nav-link nav-hover"  href="/">Home</a>
-        <a class="nav-link nav-hover" href="/listings">All Listing</a>
-        <a class="nav-link nav-hover" href="/listings/new">Add new Listing</a>
+       
+        <a class="nav-link nav-hover" href="/listings">Explore</a>
+        <a class="nav-link nav-hover" href="/listings/new">Become a Host</a>
       </div>
+
+
+    <div class="search-center">
+   <form class="d-flex" role="search">
+    <input class="form-control me-2 search-input" type="search" placeholder="Search your destination" >
+    <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+  </form>
+   </div>
+
 
     
         <!-- //we cannot directly access req.user on ejs template 

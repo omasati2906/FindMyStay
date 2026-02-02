@@ -34,7 +34,7 @@
        
     <h3>Edit Your Listing</h3>
 
-    <form method="post"  action="/listings/<%=listing._id %>?_method=PUT" class="needs-validation" novalidate>
+    <form method="post"  action="/listings/<%=listing._id %>?_method=PUT" class="needs-validation" novalidate enctype="multipart/form-data">
 
         <div class="mb-3">
           <label for="title" class="form-label" >Title</label>
@@ -51,10 +51,15 @@
            <div class="invalid-feedback">Please enter a short desecription</div>
          </div>
     
+  
+         <div class="mb-3">
+             Original Listing Image <br>
+             <img src="<%=originalImageUrl%>">
+         </div>
 
         <div class="mb-3">
-          <label for="image" class="form-label"  >Image</label>
-          <input name="image"  required  type="text" class="form-control" value="<%=listing.image%>">
+          <label for="image" class="form-label"  >Upload New Image</label>
+          <input name="image"    type="file" class="form-control" value="<%=listing.image%>">
         </div>
         
    

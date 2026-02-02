@@ -1,9 +1,21 @@
+    
+  if(process.env.NODE_ENV!="production")
+  {
+       require('dotenv').config();
+  }
+ 
+//    console.log(process.env.CLOUD_NAME);
+
+//    dotenv
+// Dotenv is a zero-dependency module that loads environment variables from a .env file into process.env.
+
     const express=require("express");
     const app=express();
     const mongoose=require("mongoose");
     const ejsMate=require("ejs-mate");
 
     const session=require("express-session");
+    const MongoStore=require("connect-mongo").default; //use to session related information 
     const flash =require("connect-flash");
 
     const methodOverride=require("method-override");
@@ -23,8 +35,27 @@
 
 
 
+
+     const dburl = process.env.ATLASDB_URL;
+
+    const store = MongoStore.create({
+    mongoUrl: dburl,   
+    crypto: {
+        secret:process.env.SECRET,
+    },
+    touchAfter: 24 * 3600,
+     });
+
+
+    
+    store.on("error",()=>{
+        console.log("Error in mongo session store..",error)
+    });
+
+
        const sessionOptions={
-          secret:"mysupersecretcode",
+          store,
+          secret:process.env.SECRET,
           resave:false,
          saveUninitialized: true,
          cookie:
@@ -36,12 +67,14 @@
          }
     };
 
+  
+
     // Used to sign the session ID cookie  that s why we use secret
 // Prevents cookie tampering
 // If someone changes the cookie → signature fails → session invalid
 
     app.use(session(sessionOptions));
-//  👉 This line adds session middleware to Express.
+// This line adds session middleware to Express.
 // After this:
 // Every request has access to req.session
 
@@ -83,7 +116,10 @@
     const wrapAsync=require("./utils/wrapAsync.js");
     const ExpressError=require("./utils/ExpressError.js");
 
-    const MONGO_URL="mongodb://127.0.0.1:27017/airbnb";
+
+    // const MONGO_URL="mongodb://127.0.0.1:27017/airbnb_updated";
+
+    
 
 
 
@@ -96,20 +132,17 @@
     })
     async function main()
     {
-        await mongoose.connect(MONGO_URL);
+        await mongoose.connect(dburl);
     }
 
     app.set("view engine",'ejs');
     app.set("views",path.join(__dirname,"views"));
-    app.use(express.urlencoded({extended:true}));
+    app.use(express.urlencoded({extended:true})); //for parsing the form data
     app.use(methodOverride("_method"));
     app.use(express.static(path.join(__dirname,"/public")));
     app.engine("ejs",ejsMate);
     
-    app.get("/",(req,res)=>{
-        res.send("hi am root");
-    })
-
+  
 
     const validateListing=(req,res,next)=>{
         
@@ -126,16 +159,6 @@
         }
     }
 
-    app.get("/demouser",async(req,res)=>{
-           let fakeUser = new User({
-              email:"student@gmail.com",
-              username:"om asati"
-           });
-
-           const registedUser=await User.register(fakeUser,"helloworld");  //passing user and password  and it will be stored in database in User model with hashed password
-
-           res.send(registedUser);
-    })
 
 
 
@@ -168,6 +191,11 @@
 
 
 
-    app.listen(8080,()=>{
-        console.log("lisetning on port 8080...");
+    app.listen(3000,()=>{
+        console.log("lisetning on port 3000...");
     })
+
+
+
+
+ 

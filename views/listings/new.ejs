@@ -6,7 +6,8 @@
         
     <h3>Create a New Listing</h3>
 
-    <form action="/listings" method="post" novalidate class="needs-validation">
+     <!-- we choose enctype=multipart so that we can upload the image through this form -->
+    <form action="/listings" method="post" novalidate class="needs-validation" enctype="multipart/form-data">
 
         <div class="mb-3">
           <label for="title" class="form-label">Title</label>
@@ -25,9 +26,9 @@
          </div>
     
 
-        <div class="mb-3">
-          <label for="image" class="form-label">Image</label>
-          <input name="image" placeholder="Enter image URL/Link" type="text" class="form-control">
+             <div class="mb-3">
+          <label for="image" class="form-label">Upload Listing Image</label>
+          <input name="image"  type="file" class="form-control" required>
         </div>
         
    

@@ -31,17 +31,60 @@ body {
   color: #222222 !important;
 }
 
+.navbar-brand i {
+  color: #fe424d;   /* same color */
+  font-size: 1.8rem;
+}
+
+.brand-name {
+  margin-left: 0.5rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #222;
+}
+
+
 /* =======================
    FOOTER
 ======================= */
+
+.f-info-socials a {
+  color: #222222;
+  margin: 0 0.75rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+
+.f-info-socials a:hover {
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+
+.f-info-dev {
+  font-size: 0.85rem;
+  color: #555;
+  opacity: 0.85;
+}
+
+.f-info-brand {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+.f-info-socials i {
+  font-size: 1.3rem;
+}
+
+
+
 .f-info {
   text-align: center;
-  height: 8rem;
   background-color: #ebebeb;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  padding: 1rem 0;
 }
+
 
 .f-info-links,
 .f-info-socials,
@@ -70,7 +113,8 @@ body {
    GENERAL CARDS
 ======================= */
 .card {
-  overflow: hidden; /* prevent child overflow safely */
+  overflow: hidden;
+  /* prevent child overflow safely */
 }
 
 /* =======================
@@ -193,7 +237,7 @@ body {
 }
 
 .profile-btn:hover {
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .dropdown-toggle::after {
@@ -203,7 +247,7 @@ body {
 .airbnb-menu {
   width: 180px;
   border-radius: 14px;
-  box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
   border: none;
 }
 
@@ -218,7 +262,8 @@ body {
 /* navarbar link hover effect */
 .nav-hover {
   position: relative;
-  color: #555 !important;              /* lighter text */
+  color: #555 !important;
+  /* lighter text */
   font-weight: 500;
 }
 
@@ -228,8 +273,10 @@ body {
   left: 50%;
   bottom: 6px;
   width: 0;
-  height: 1.5px;            /* thinner underline */
-  background-color: #999;  /* lighter underline */
+  height: 1.5px;
+  /* thinner underline */
+  background-color: #999;
+  /* lighter underline */
   transition: width 0.25s ease;
   transform: translateX(-50%);
 }
@@ -239,8 +286,168 @@ body {
 }
 
 .nav-hover:hover {
-  color: #333;              /* slight dark on hover, not strong */
+  color: #333;
+  /* slight dark on hover, not strong */
 }
 
 
 
+.star-rating {
+  direction: rtl;
+  display: inline-flex;
+  font-size: 2rem;
+}
+
+.star-rating input {
+  display: none;
+}
+
+.star-rating label {
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.star-rating input:checked~label,
+.star-rating label:hover,
+.star-rating label:hover~label {
+  color: #f5c518;
+}
+
+/* =======================
+   INDEX FILTERS
+======================= */
+#filters {
+  display: flex;
+  align-items: center;
+  position: sticky;
+  /* Make it sticky */
+  top: 5rem;
+  /* Stick below the navbar (which is 5rem high) */
+  /* Stick below the navbar (which is 5rem high) */
+  z-index: 1000;
+  /* Ensure it stays above listings (listing card hover has 1000 too if unspecified context, but sticky usually wins) */
+  background-color: white;
+  /* Prevent background from being transparent */
+  padding-bottom: 0.5rem;
+  /* Add some space below */
+}
+
+#filters-scroller {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  width: 100%;
+  /* Take up available space */
+  padding-right: 2rem;
+  /* Buffer before the toggle */
+  align-items: center;
+
+  /* Hide scrollbar */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+#filters-scroller::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
+}
+
+.filter {
+  text-align: center;
+  margin-right: 2rem;
+  margin-top: 1rem;
+  opacity: 0.7;
+  flex-shrink: 0;
+  /* Prevent icons from shrinking */
+}
+
+.filter:hover {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.filter p {
+  font-size: 0.8rem;
+}
+
+.tax-toggle {
+  border: 1px solid black;
+  border-radius: 1rem;
+  height: 3.25rem;
+  padding: 1rem;
+  margin-left: auto;
+  /* Push to right */
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  /* Prevent shrinking */
+}
+
+/* Scroll Arrow Button */
+.filter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-right: 1rem;
+  /* Space between arrow and toggle */
+  margin-left: 0.5rem;
+  z-index: 101;
+  /* Above everything */
+  flex-shrink: 0;
+}
+
+.filter-btn:hover {
+  background-color: #f7f7f7;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.tax-info {
+  display: none;
+  color: #6c757d;
+}
+
+.search-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* //Navbar search button */
+.search-btn {
+  background-color: #fe424d;
+  color: white;
+  border-radius: 25px;
+  padding: 0 1rem 0 1rem;
+}
+
+.search-btn:hover {
+  background-color: #fe424d;
+  color: white;
+}
+
+.search-btn i {
+  display: inline;
+  margin-right: 0.5rem;
+}
+
+/* //Navbar search input */
+.search-input {
+  border-radius: 25px;
+  padding: 0.5rem 3rem 0.5rem 3rem;
+  font-size: 1rem;
+ 
+}

@@ -3,7 +3,7 @@ const initData=require("./data.js");
 const Listing=require("../models/listing.js");
 
 
-const MONGO_URL="mongodb://127.0.0.1:27017/airbnb";
+const MONGO_URL="mongodb://127.0.0.1:27017/airbnb_updated";
 
 main().then(()=>{
       console.log("connected to database successfully!!");
@@ -20,7 +20,7 @@ async function main()
 const initDB =async()=>{
 
     await Listing.deleteMany({});
-    initData.data=initData.data.map((obj)=>({...obj,owner:"697cb911e555dd70494dae4f"}));
+    initData.data=initData.data.map((obj)=>({...obj,owner:"697f5dfd1943d2b41ecdf153"}));
     await Listing.insertMany(initData.data);
 
     console.log("data was initialized successfully!!");
